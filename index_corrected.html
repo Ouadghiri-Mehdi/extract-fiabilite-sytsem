@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espace Étudiant - Ma Plateforme Éducative</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Styles CSS pour l'interface */
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 20px;
+        }
+
+        header h1 {
+            color: #007bff;
+            margin: 0;
+            font-size: 2.2em;
+        }
+
+        header p {
+            font-size: 1.1em;
+            color: #555;
+        }
+
+        .module-section {
+            margin-bottom: 30px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            overflow: hidden;
+            background-color: #fcfcfc;
+        }
+
+        .module-header {
+            background-color: #007bff;
+            color: white;
+            padding: 15px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .module-header:hover {
+            background-color: #0056b3;
+        }
+
+        .module-header .arrow {
+            font-size: 1.5em;
+            transition: transform 0.3s ease;
+        }
+
+        .module-header.collapsed .arrow {
+            transform: rotate(-90deg);
+        }
+
+        .module-content {
+            padding: 20px;
+            border-top: 1px solid #eee;
+            display: none; /* Masqué par défaut */
+        }
+
+        .module-content.active {
+            display: block; /* Affiché quand actif */
+        }
+
+        .module-info {
+            font-size: 0.95em;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .video-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .video-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+
+        .video-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .video-icon {
+            font-size: 1.8em;
+            margin-right: 15px;
+            color: #28a745; /* Couleur icône vidéo */
+            flex-shrink: 0; /* Empêche l'icône de rétrécir */
+        }
+
+        .video-details {
+            flex-grow: 1;
+        }
+
+        .video-details h3 {
+            margin: 0 0 5px 0;
+            color: #333;
+            font-size: 1.1em;
+        }
+
+        .video-details p {
+            margin: 0 0 10px 0;
+            font-size: 0.9em;
+            color: #555;
+        }
+
+        .video-details .duration {
+            font-size: 0.85em;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        .watch-button {
+            display: inline-block;
+            background-color: #28a745;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 0.9em;
+            transition: background-color 0.2s ease;
+        }
+
+        .watch-button:hover {
+            background-color: #218838;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+            color: #777;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Espace Étudiant</h1>
+            <p>Bienvenue, **[Nom de l'étudiant]** !</p>
+        </header>
+
+        <h2>Mes Modules Inscrits</h2>
+        <p>Vous trouverez ci-dessous les modules auxquels vous êtes actuellement inscrit. Cliquez sur un module pour voir les cours et vidéos disponibles.</p>
+
+        <div class="module-section">
+            <div class="module-header" data-target="module1-content">
+                <span>1. Module : Introduction au Développement Web</span>
+                <span class="arrow">&#9660;</span> </div>
+            <div id="module1-content" class="module-content">
+                <p class="module-info">Professeur : Madame Dupont</p>
+                <h3>Vidéos du module :</h3>
+                <ul class="video-list">
+                    <li class="video-item">
+                        <span class="video-icon">🎥</span>
+                        <div class="video-details">
+                            <h3>Vidéo 1.1 : Les Bases de HTML</h3>
+                            <p>Apprenez les fondamentaux de la structure des pages web.</p>
+                            <span class="duration">25min</span>
+                            <a href="#" class="watch-button" onclick="alert('Requête envoyée au serveur pour la vidéo 1.1 !')">Regarder la vidéo</a>
+                        </div>
+                    </li>
+                    <li class="video-item">
+                        <span class="video-icon">🎥</span>
+                        <div class="video-details">
+                            <h3>Vidéo 1.2 : CSS pour le Style</h3>
+                            <p>Donnez vie à vos pages avec les feuilles de style.</p>
+                            <span class="duration">30min</span>
+                            <a href="#" class="watch-button" onclick="alert('Requête envoyée au serveur pour la vidéo 1.2 !')">Regarder la vidéo</a>
+                        </div>
+                    </li>
+                    <li class="video-item">
+                        <span class="video-icon">🎥</span>
+                        <div class="video-details">
+                            <h3>Vidéo 1.3 : Introduction à JavaScript</h3>
+                            <p>Rendez vos pages interactives.</p>
+                            <span class="duration">40min</span>
+                            <a href="#" class="watch-button" onclick="alert('Requête envoyée au serveur pour la vidéo 1.3 !')">Regarder la vidéo</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="module-section">
+            <div class="module-header" data-target="module2-content">
+                <span>2. Module : Algorithmique et Structures de Données</span>
+                <span class="arrow">&#9660;</span>
+            </div>
+            <div id="module2-content" class="module-content">
+                <p class="module-info">Professeur : Monsieur Martin</p>
+                <h3>Vidéos du module :</h3>
+                <ul class="video-list">
+                    <li class="video-item">
+                        <span class="video-icon">🎥</span>
+                        <div class="video-details">
+                            <h3>Vidéo 2.1 : Qu'est-ce qu'un algorithme ?</h3>
+                            <p>Comprenez les concepts de base de l'algorithmique.</p>
+                            <span class="duration">20min</span>
+                            <a href="#" class="watch-button" onclick="alert('Requête envoyée au serveur pour la vidéo 2.1 !')">Regarder la vidéo</a>
+                        </div>
+                    </li>
+                    <li class="video-item">
+                        <span class="video-icon">🎥</span>
+                        <div class="video-details">
+                            <h3>Vidéo 2.2 : Les Tableaux et Listes Liées</h3>
+                            <p>Étude des structures de données fondamentales.</p>
+                            <span class="duration">35min</span>
+                            <a href="#" class="watch-button" onclick="alert('Requête envoyée au serveur pour la vidéo 2.2 !')">Regarder la vidéo</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="module-section">
+            <div class="module-header" data-target="module3-content">
+                <span>3. Module : Gestion de Projet Agile</span>
+                <span class="arrow">&#9660;</span>
+            </div>
+            <div id="module3-content" class="module-content">
+                <p class="module-info">Professeur : Madame Dubois</p>
+                <h3>Vidéos du module :</h3>
+                <ul class="video-list">
+                    <li class="video-item">
+                        <span class="video-icon">🎥</span>
+                        <div class="video-details">
+                            <h3>Vidéo 3.1 : Principes de Scrum</h3>
+                            <p>Découvrez la méthodologie Scrum pour vos projets.</p>
+                            <span class="duration">28min</span>
+                            <a href="#" class="watch-button" onclick="alert('Requête envoyée au serveur pour la vidéo 3.1 !')">Regarder la vidéo</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 Ma Plateforme Éducative. Tous droits réservés.</p>
+        </footer>
+    </div>
+
+    <script>
+        // JavaScript pour la fonctionnalité d'accordéon (déplier/replier les modules)
+        document.addEventListener('DOMContentLoaded', function() {
+            const moduleHeaders = document.querySelectorAll('.module-header');
+
+            moduleHeaders.forEach(header => {
+                header.addEventListener('click', function() {
+                    const targetId = this.dataset.target;
+                    const content = document.getElementById(targetId);
+                    const arrow = this.querySelector('.arrow');
+
+                    // Fermer les autres modules ouverts
+                    document.querySelectorAll('.module-content.active').forEach(openContent => {
+                        if (openContent.id !== targetId) {
+                            openContent.classList.remove('active');
+                            openContent.previousElementSibling.classList.add('collapsed');
+                        }
+                    });
+
+                    // Ouvrir ou fermer le module cliqué
+                    if (content.classList.contains('active')) {
+                        content.classList.remove('active');
+                        this.classList.add('collapsed');
+                    } else {
+                        content.classList.add('active');
+                        this.classList.remove('collapsed');
+                    }
+                });
+            });
+
+            // Replier tous les modules par défaut au chargement de la page
+            moduleHeaders.forEach(header => {
+                header.classList.add('collapsed');
+            });
+        });
+    </script>
+</body>
+</html>

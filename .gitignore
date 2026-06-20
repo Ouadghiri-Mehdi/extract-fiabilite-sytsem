@@ -1,0 +1,20 @@
+# Credentials sensibles
+backend/credentials.json
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Environnement virtuel
+venv/
+env/
+.env
+
+# Uploads temporaires
+temp_uploads/
+
+# VS Code
+.vscode/

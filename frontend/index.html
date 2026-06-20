@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Document Intelligence Hub</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Add basic styling for the logout button */
+    .logout-btn {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 48px;
+  height: 48px;
+  background-color: white;
+  color: #002a6e;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.5em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  transition: background-color 0.3s;
+}
+.logout-btn:hover {
+  background-color: #d32f2f;
+  color: white;
+}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <img src="LOGO1.png" alt="Logo" class="logo">
+      <h1>Smart Document Intelligence Hub</h1>
+      <p class="subtitle">Manage your documents with exact search capabilities and an integrated AI assistant.</p>
+      <button class="logout-btn" id="logoutBtn" title="Logout">
+    <i class="fas fa-sign-out-alt"></i>
+  </button> </header>
+    
+    <section class="upload-section">
+      <h2 class="section-title"><i class="fas fa-cloud-upload-alt"></i> Upload Documents</h2>
+      <div class="drop-zone" id="dropZone">
+        <i class="fas fa-file-pdf"></i>
+        <p>Drag and drop your PDF files here or click to browse</p>
+      </div>
+      <input type="file" id="fileInput" accept=".pdf" multiple>
+      <button class="upload-btn" id="uploadBtn">
+        <i class="fas fa-upload"></i> Upload
+      </button> <p class="status" id="uploadStatus"></p>
+    </section>
+    
+    <section class="search-section">
+      <h2 class="section-title"><i class="fas fa-search"></i> Smart Lookup</h2>
+      <p class="search-info">
+        Access information instantly with precise search.
+      </p>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Ex: 'clause de confidentialité'">
+        <button class="search-btn" id="searchBtn">
+          <i class="fas fa-search"></i>
+        </button>
+      </div>
+    </section>
+    
+    <section class="results-section">
+      <div class="results-header">
+        <h2 class="section-title"><i class="fas fa-file-alt"></i> Results</h2>
+        <div class="results-count" id="resultsCount">0 document(s) found</div>
+      </div>
+      
+      <div id="resultsContainer">
+        <div class="no-results">
+          <i class="fas fa-file-search"></i>
+          <p>Effectuez une recherche pour afficher les documents correspondants</p>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+  <div class="modal" id="pdfModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-title" id="modalTitle">Document PDF</div>
+        <button class="close-btn" id="closeModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <iframe class="modal-iframe" id="pdfViewer"></iframe>
+      </div>
+    </div>
+  </div>
+  
+  <div class="chat-toggle" id="chatToggle">
+    <i class="fas fa-robot"></i>
+  </div>
+  
+  <div class="chat-container" id="chatContainer">
+    <div class="chat-header">
+      <div class="chat-avatar">
+        <i class="fas fa-robot"></i>
+      </div>
+      <div class="chat-title">JBot</div>
+      <button class="chat-close" id="chatClose">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="message message-bot">
+        <div class="message-content">
+          Hi! I’m JBot. Ask your question and I’ll guide you to the right answer.
+
+
+        </div>
+        <div class="message-time">Now</div>
+      </div>
+    </div>
+    <div class="chat-input">
+      <input type="text" class="chat-input-field" id="chatInput" placeholder="Type your question about documents...">
+      <button class="chat-send-btn" id="chatSend">
+        <i class="fas fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <div id="extractionModal" class="modal">
+    <div class="modal-content">
+      <span id="closeExtraction" class="close">&times;</span>
+      <div id="extractionDetails" class="content-section"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // Check for token on page load
+    document.addEventListener('DOMContentLoaded', () => {
+        const token = localStorage.getItem('token');
+        if (!token) {
+            window.location.href = 'login.html'; // Redirect to login if no token
+        }
+
+        // Logout button functionality
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            localStorage.removeItem('token'); // Clear the token
+            window.location.href = 'login.html'; // Redirect to login page
+        });
+    });
+  </script>
+</body>
+</html>
